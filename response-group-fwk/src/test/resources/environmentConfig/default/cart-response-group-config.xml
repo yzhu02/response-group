@@ -1,0 +1,21 @@
+<ResponseGroupConfig>
+	<GlobalSetting>
+		<HttpMethods>GET</HttpMethods>
+		<MultiRGsPerDomainSupported>true</MultiRGsPerDomainSupported>
+	</GlobalSetting>
+
+	<DetectableClasses>
+		<DetectableClass></DetectableClass>
+		<DetectableClass></DetectableClass>
+	</DetectableClasses>
+
+	<ResponseGroupHierarchies>
+		<ResponseGroupHierarchy domain="cart">FULL{MEDIUM{COMPACT{TOTALS{COUNT}}}}</ResponseGroupHierarchy>
+	</ResponseGroupHierarchies>
+
+	<BeanClassConfigs>
+		<BeanClassConfig className="" domain="" defaultRG="">
+			<PropertyConfig name="" requiredBy="" />
+		</BeanClassConfig>
+	</BeanClassConfigs>
+</ResponseGroupConfig>

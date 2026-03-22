@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+xmlns:jxb="http://java.sun.com/xml/ns/jaxb"
+jxb:version="2.0"
+xmlns="http://www.w.com/responsegroupfwk"
+targetNamespace="http://www.w.com/responsegroupfwk"
+xmlns:tns="http://www.w.com/responsegroupfwk"
+elementFormDefault="qualified"
+attributeFormDefault="unqualified">
+
+<xsd:annotation>
+	<xsd:documentation>
+	command line to generate java sourced from xsd:
+	xjc -b src/main/resources/META-INF/response-group-config.xjb -d src/main/java src/main/resources/META-INF/response-group-config.xsd
+	</xsd:documentation>
+</xsd:annotation>
+
+<xsd:element name="ResponseGroupConfig">
+	<xsd:complexType>
+		<xsd:sequence>
+			<xsd:element ref="GlobalSetting" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="ResponseGroupHierarchies" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="DetectableClasses" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="BeanClassConfigs" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="PredefinedFilterConfigs" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="GlobalSetting">
+	<xsd:complexType>
+		<xsd:sequence>
+			<xsd:element ref="FilterMode" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="HttpMethods" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="MultiRGsPerDomainSupported" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="FilterMode">
+	<xsd:simpleType>
+		<xsd:restriction base="xsd:string">
+			<!-- Dynamically filter based on response group query parameter -->
+			<xsd:enumeration value="RG_BASED" />
+			<!-- Statically filter based on predefined 'includes' or 'excludes' properties -->
+			<xsd:enumeration value="PREDEFINED" />
+			<!-- Apply filter both on response group query parameter and predefined 'includes' or 'excludes' properties -->
+			<xsd:enumeration value="RG_BASED_AND_PREDEFINED" />
+		</xsd:restriction>
+	</xsd:simpleType>
+</xsd:element>
+
+<xsd:element name="HttpMethods">
+	<xsd:simpleType>
+		<xsd:restriction base="xsd:string">
+<!-- 
+			<xsd:enumeration value="GET" />
+			<xsd:enumeration value="POST" />
+			<xsd:enumeration value="PUT" />
+			<xsd:enumeration value="DELETE" />
+			<xsd:enumeration value="PATCH" />
+			<xsd:enumeration value="HEAD" />
+			<xsd:enumeration value="OPTIONS" />
+ -->
+		</xsd:restriction>
+	</xsd:simpleType>
+</xsd:element>
+
+<xsd:element name="MultiRGsPerDomainSupported" type="xsd:string" default="true">
+</xsd:element>
+
+<xsd:element name="ResponseGroupHierarchies">
+	<xsd:complexType>
+		<xsd:sequence>
+			<xsd:element ref="ResponseGroupHierarchy" minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="ResponseGroupHierarchy">
+	<xsd:complexType>
+		<xsd:simpleContent>
+			<xsd:extension base="xsd:string">
+				<xsd:attribute name="domain" type="xsd:string" />
+			</xsd:extension>
+		</xsd:simpleContent>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="DetectableClasses">
+	<xsd:complexType>
+		<xsd:sequence>
+			<xsd:element ref="DetectableClass" minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="DetectableClass">
+	<xsd:simpleType>
+		<xsd:restriction base="xsd:string"></xsd:restriction>
+	</xsd:simpleType>
+</xsd:element>
+
+<xsd:element name="BeanClassConfigs">
+	<xsd:complexType>
+		<xsd:sequence>
+			<xsd:element ref="BeanClassConfig" minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="BeanClassConfig">
+	<xsd:complexType>
+		<xsd:annotation>
+			<xsd:documentation></xsd:documentation>
+		</xsd:annotation>
+		
+		<xsd:sequence>
+			<xsd:element ref="PropertyConfig" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+
+		<xsd:attribute name="className" type="xsd:string" />
+		<xsd:attribute name="domain" type="xsd:string" />
+		<xsd:attribute name="defaultRG" type="xsd:string" />
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="PropertyConfig">
+	<xsd:complexType>
+		<xsd:attribute name="name" type="xsd:string" />
+		<xsd:attribute name="requiredBy" type="xsd:string" />
+		<xsd:attribute name="nestedElemFilterEnabled" type="xsd:boolean" default="true" />
+	</xsd:complexType>
+</xsd:element>
+
+
+<!-- Begin of Predefined Static Filter Config Section -->
+<xsd:element name="PredefinedFilterConfigs">
+	<xsd:complexType>
+		<xsd:sequence>
+			<xsd:element ref="PredefinedFilterClass" minOccurs="1" maxOccurs="unbounded" />
+		</xsd:sequence>
+		
+		<xsd:attribute name="selectorClass" type="xsd:string" />
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="PredefinedFilterClass">
+	<xsd:complexType>
+		<xsd:annotation>
+			<xsd:documentation></xsd:documentation>
+		</xsd:annotation>
+		
+		<xsd:sequence>
+			<xsd:element ref="Includes" minOccurs="0" maxOccurs="1" />
+			<xsd:element ref="Excludes" minOccurs="0" maxOccurs="1" />
+		</xsd:sequence>
+
+		<xsd:attribute name="className" type="xsd:string" />
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="Includes">
+	<xsd:complexType>
+		<xsd:annotation>
+			<xsd:documentation></xsd:documentation>
+		</xsd:annotation>
+		
+		<xsd:sequence>
+			<xsd:element ref="Property" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="Excludes">
+	<xsd:complexType>
+		<xsd:annotation>
+			<xsd:documentation></xsd:documentation>
+		</xsd:annotation>
+		
+		<xsd:sequence>
+			<xsd:element ref="Property" minOccurs="0" maxOccurs="unbounded" />
+		</xsd:sequence>
+	</xsd:complexType>
+</xsd:element>
+
+<xsd:element name="Property">
+	<xsd:complexType>
+		<xsd:attribute name="name" type="xsd:string" />
+	</xsd:complexType>
+</xsd:element>
+<!-- End of Predefined Static Filter Config Section -->
+
+</xsd:schema>

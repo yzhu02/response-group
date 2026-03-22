@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jxb:bindings xmlns:jxb="http://java.sun.com/xml/ns/jaxb" version="2.0"
+xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+<jxb:bindings schemaLocation="response-group-config.xsd" node="/xsd:schema">
+	<jxb:schemaBindings>
+		<jxb:package name="izh.services.resgroup.xmlconfig" />
+	</jxb:schemaBindings>
+	
+	<jxb:bindings node=".//xsd:element[@name='ResponseGroupHierarchies']//xsd:element[@ref='ResponseGroupHierarchy']">
+		<jxb:property name="responseGroupHierarchies" />
+	</jxb:bindings>
+	
+	<jxb:bindings node=".//xsd:element[@name='DetectableClasses']//xsd:element[@ref='DetectableClass']">
+		<jxb:property name="detectableClasses" />
+	</jxb:bindings>
+	
+	<jxb:bindings node=".//xsd:element[@name='BeanClassConfigs']//xsd:element[@ref='BeanClassConfig']">
+		<jxb:property name="beanClassConfigs" />
+	</jxb:bindings>
+
+	<jxb:bindings node=".//xsd:element[@name='PredefinedFilterConfigs']//xsd:element[@ref='PredefinedFilterClass']">
+		<jxb:property name="predefinedFilterClasses" />
+	</jxb:bindings>
+
+	<jxb:bindings node=".//xsd:element[@name='Includes']//xsd:element[@ref='Property']">
+		<jxb:property name="properties" />
+	</jxb:bindings>
+	
+	<jxb:bindings node=".//xsd:element[@name='Excludes']//xsd:element[@ref='Property']">
+		<jxb:property name="properties" />
+	</jxb:bindings>
+	
+	<jxb:bindings node=".//xsd:element[@name='BeanClassConfig']//xsd:element[@ref='PropertyConfig']">
+		<jxb:property name="propertyConfigs" />
+	</jxb:bindings>
+</jxb:bindings>
+
+</jxb:bindings>
